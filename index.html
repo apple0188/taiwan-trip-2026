@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taiwan Family Trip 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@700;900&display=swap');
+
+:root {
+  --navy: #1B3A5C;
+  --coral: #E8734A;
+  --teal: #2E8B8B;
+  --gold: #D4A853;
+  --pink: #E91E63;
+  --green: #4CAF50;
+  --light-bg: #F8F5F1;
+  --card-bg: #FFFFFF;
+  --text: #2D2D2D;
+  --text-light: #6B6B6B;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--light-bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* === HERO SECTION === */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1B3A5C 0%, #2E8B8B 50%, #E8734A 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  animation: drift 20s linear infinite;
+}
+@keyframes drift { from { background-position: 0 0; } to { background-position: 60px 60px; } }
+.hero-content { position: relative; z-index: 1; }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 900;
+  letter-spacing: 12px;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  margin-bottom: 0.5rem;
+}
+.hero h2 {
+  font-size: 1.8rem;
+  font-weight: 300;
+  letter-spacing: 8px;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+.hero .dates {
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 12px 32px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  margin-bottom: 2rem;
+}
+.hero .family {
+  font-size: 1rem;
+  opacity: 0.8;
+  letter-spacing: 2px;
+}
+.hero .scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2s infinite;
+  opacity: 0.6;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+/* === NAV === */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  padding: 0 20px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.nav a {
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s;
+}
+.nav a:hover, .nav a.active {
+  color: var(--coral);
+  border-bottom-color: var(--coral);
+}
+
+/* === CONTAINER === */
+.container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+/* === OVERVIEW === */
+.overview-section {
+  padding: 60px 0;
+}
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-title .icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--coral), var(--teal));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: white;
+}
+
+/* === INFO CARDS === */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+@media (max-width: 600px) { .info-grid { grid-template-columns: 1fr; } }
+.info-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: transform 0.2s;
+}
+.info-card:hover { transform: translateY(-2px); }
+.info-card .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.info-card .value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--navy);
+}
+.info-card .detail {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+.info-card.full { grid-column: 1 / -1; }
+.info-card.highlight {
+  border-left: 4px solid var(--coral);
+}
+.info-card.warning {
+  background: #FFF3E0;
+  border-left: 4px solid #FF9800;
+}
+
+/* === DAY SECTIONS === */
+.day-section {
+  padding: 60px 0 40px;
+}
+.day-banner {
+  border-radius: 20px;
+  padding: 40px 32px;
+  color: white;
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+}
+.day-banner::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 200px; height: 100%;
+  background: rgba(255,255,255,0.08);
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+}
+.day-banner .day-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  opacity: 0.9;
+}
+.day-banner .day-date {
+  font-size: 1rem;
+  opacity: 0.8;
+  margin-bottom: 4px;
+}
+.day-banner .day-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.day1-bg { background: linear-gradient(135deg, #E8734A, #C0392B); }
+.day2-bg { background: linear-gradient(135deg, #2E8B8B, #1B3A5C); }
+.day3-bg { background: linear-gradient(135deg, #E91E63, #AD1457); }
+.day4-bg { background: linear-gradient(135deg, #4CAF50, #1B5E20); }
+.day5-bg { background: linear-gradient(135deg, #FF9800, #E65100); }
+.day6-bg { background: linear-gradient(135deg, #3F51B5, #1B3A5C); }
+
+/* === TIMELINE === */
+.timeline { position: relative; padding-left: 30px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--teal) 0%, var(--coral) 100%);
+  border-radius: 2px;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 18px 22px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -26px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  background: var(--teal);
+  border-radius: 50%;
+  border: 3px solid var(--light-bg);
+}
+.timeline-item.highlight::before { background: var(--coral); }
+.timeline-item .time {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 1px;
+}
+.timeline-item .activity {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 4px 0;
+}
+.timeline-item .detail {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* === TIP BOX === */
+.tip-box {
+  background: #E8F5E9;
+  border-left: 4px solid var(--green);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+  margin: 16px 0 16px 30px;
+  font-size: 0.88rem;
+  color: #2E7D32;
+}
+.tip-box strong { color: #1B5E20; }
+.alert-box {
+  background: #FFF3E0;
+  border-left: 4px solid #FF9800;
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+  margin: 16px 0 16px 30px;
+  font-size: 0.88rem;
+  color: #E65100;
+}
+.birthday-box {
+  background: linear-gradient(135deg, #FCE4EC, #F8BBD0);
+  border-left: 4px solid var(--pink);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+  margin: 16px 0 16px 30px;
+  font-size: 0.92rem;
+  color: #880E4F;
+}
+
+/* === CHECKLIST === */
+.checklist-section { padding: 60px 0; }
+.checklist-banner {
+  background: linear-gradient(135deg, #795548, #3E2723);
+  border-radius: 20px;
+  padding: 40px 32px;
+  color: white;
+  margin-bottom: 30px;
+}
+.checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 600px) { .checklist-grid { grid-template-columns: 1fr; } }
+.checklist-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+}
+.checklist-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--light-bg);
+}
+.checklist-card ul {
+  list-style: none;
+  padding: 0;
+}
+.checklist-card li {
+  padding: 6px 0;
+  font-size: 0.88rem;
+  color: var(--text);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.checklist-card li::before {
+  content: '☐';
+  color: var(--coral);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.checklist-card li.done::before {
+  content: '✅';
+}
+.checklist-card.transport { border-top: 4px solid var(--teal); }
+.checklist-card.booking { border-top: 4px solid var(--coral); }
+.checklist-card.packing { border-top: 4px solid var(--gold); }
+.checklist-card.must { border-top: 4px solid var(--pink); }
+
+/* === HOTEL COMPARISON === */
+.hotel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+@media (max-width: 700px) { .hotel-grid { grid-template-columns: 1fr; } }
+.hotel-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+}
+.hotel-card .hotel-header {
+  padding: 20px;
+  color: white;
+  text-align: center;
+}
+.hotel-card:nth-child(1) .hotel-header { background: linear-gradient(135deg, var(--navy), #2c5f8a); }
+.hotel-card:nth-child(2) .hotel-header { background: linear-gradient(135deg, #795548, #4E342E); }
+.hotel-card:nth-child(3) .hotel-header { background: linear-gradient(135deg, #6A1B9A, #4A148C); }
+.hotel-card .hotel-header h3 { font-size: 1rem; margin-bottom: 4px; }
+.hotel-card .hotel-header p { font-size: 0.8rem; opacity: 0.8; }
+.hotel-card .hotel-body {
+  padding: 16px 20px;
+  font-size: 0.85rem;
+}
+.hotel-card .hotel-body .perk {
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hotel-card .hotel-body .perk:last-child { border-bottom: none; }
+
+/* === FOOD TABLE === */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.food-item {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.food-item .food-emoji { font-size: 2rem; }
+.food-item .food-info h4 { font-size: 0.9rem; color: var(--navy); }
+.food-item .food-info p { font-size: 0.8rem; color: var(--text-light); }
+
+/* === BUDGET TABLE === */
+.budget-section { padding: 60px 0; }
+.budget-banner {
+  background: linear-gradient(135deg, #1B3A5C, #0D47A1);
+  border-radius: 20px;
+  padding: 40px 32px;
+  color: white;
+  margin-bottom: 30px;
+}
+.budget-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  margin-bottom: 20px;
+}
+.budget-table thead th {
+  background: var(--navy);
+  color: white;
+  padding: 14px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  letter-spacing: 0.5px;
+}
+.budget-table tbody td {
+  padding: 14px 18px;
+  font-size: 0.88rem;
+  border-bottom: 1px solid #f0f0f0;
+  color: var(--text);
+}
+.budget-table tbody tr:last-child td { border-bottom: none; }
+.budget-table tbody tr:hover { background: #f8f8f8; }
+.budget-table .item-name { font-weight: 600; color: var(--navy); }
+.budget-table .price { font-weight: 700; color: var(--coral); text-align: right; white-space: nowrap; }
+.budget-table .sub-detail { font-size: 0.8rem; color: var(--text-light); margin-top: 2px; }
+.budget-table .category-row td {
+  background: #F0F4F8;
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 18px;
+}
+.budget-total {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+.budget-total .total-label { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+.budget-total .total-amount { font-size: 1.4rem; font-weight: 900; color: var(--coral); }
+.budget-note {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  padding: 0 4px;
+}
+
+/* === RESERVATION DETAIL CARDS === */
+.reservation-detail {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  margin-bottom: 16px;
+  border-left: 4px solid var(--teal);
+}
+.reservation-detail h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.reservation-detail .res-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #f5f5f5;
+}
+.reservation-detail .res-row:last-child { border-bottom: none; }
+.reservation-detail .res-label { color: var(--text-light); }
+.reservation-detail .res-value { font-weight: 600; color: var(--text); text-align: right; }
+.reservation-detail .res-value.highlight { color: var(--coral); font-weight: 700; }
+
+/* === FOOTER === */
+.footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* === DIVIDER === */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent);
+  margin: 20px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <h1>TAIWAN</h1>
+    <h2>FAMILY TRIP</h2>
+    <div class="dates">2026. 03. 25 (WED) 13:40 — 03. 30 (MON) 12:25</div>
+    <div class="family">이민호 · 문경아 · 라온 · 다온</div>
+    <p style="margin-top:8px; font-size:0.85rem; opacity:0.6;">Taipei · Wulai · 5박 6일</p>
+  </div>
+  <div class="scroll-hint">▼ SCROLL DOWN ▼</div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#overview">개요</a>
+  <a href="#day1">DAY 1</a>
+  <a href="#day2">DAY 2</a>
+  <a href="#day3">DAY 3</a>
+  <a href="#day4">DAY 4</a>
+  <a href="#day5">DAY 5</a>
+  <a href="#day6">DAY 6</a>
+  <a href="#budget">예약·비용</a>
+  <a href="#checklist">준비물</a>
+  <a href="#food">먹거리</a>
+</nav>
+
+<!-- OVERVIEW -->
+<section class="overview-section" id="overview">
+<div class="container">
+  <div class="section-title"><div class="icon">✈️</div> 여행 개요</div>
+
+  <div class="info-grid">
+    <div class="info-card highlight">
+      <div class="label">✈️ 가는 항공편</div>
+      <div class="value">OZ 713 · 아시아나항공</div>
+      <div class="detail">3/25(수) 인천 ICN 13:40 → 타이베이 TPE 15:45 (현지시간)</div>
+    </div>
+    <div class="info-card highlight">
+      <div class="label">✈️ 오는 항공편</div>
+      <div class="value">OZ 712 · 아시아나항공</div>
+      <div class="detail">3/30(월) 타이베이 TPE 12:25 → 인천 ICN ~16:30</div>
+    </div>
+    <div class="info-card">
+      <div class="label">💳 항공권 결제</div>
+      <div class="value">마일리지 96,250 + ₩369,600</div>
+      <div class="detail">예약번호: EH7YT9 · 4인 (이민호·문경아·라온·다온) · 2025.12.31 발궄</div>
+    </div>
+    <div class="info-card">
+      <div class="label">🎫 티켓번호</div>
+      <div class="value">988-2490271386~389</div>
+      <div class="detail">이민호 386 · 문경아 387 · 라온 388 · 다온 389</div>
+    </div>
+    <div class="info-card warning full">
+      <div class="label">⚠️ 중요 공지</div>
+      <div class="value">귀국편 출발시간 변경! 12:55 → 12:25</div>
+      <div class="detail">아시아나항공 하계 스케줄 변경으로 30분 앞당겨졌습니다. 예약번호: EH7YT9</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:40px;"><div class="icon">🏨</div> 숙소 정보</div>
+
+  <div class="hotel-grid">
+    <div class="hotel-card">
+      <div class="hotel-header">
+        <h3>Regent Taipei</h3>
+        <p>리젠트 타이베이 · 3/25~27 (2박)</p>
+      </div>
+      <div class="hotel-body">
+        <div class="perk">🛏️ 1 King Classic · 39sqm</div>
+        <div class="perk">💰 <strong>TWD 17,326</strong> <span style="color:var(--text-light);font-size:0.8rem;">(약 ₩720,000)</span></div>
+        <div class="perk" style="font-size:0.8rem;color:var(--text-light);">　　TWD 7,500/박 + 세금 TWD 2,326 + 기타 TWD 500</div>
+        <div class="perk">🍳 조식 2인 무료 (AMEX FHR)</div>
+        <div class="perk">💆 USD 150 스파 크레딧</div>
+        <div class="perk">🕓 4PM 레이트 체크아웃</div>
+        <div class="perk">📋 예약 #67787125 · Sabre: FTLAJO</div>
+        <div class="perk" style="font-size:0.78rem;color:var(--text-light);">취소: 체크인 4일 전까지 무료</div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-header">
+        <h3>Fullmoon Spa 明月溫泉</h3>
+        <p>우라이 온천 · 3/27~28 (1박)</p>
+      </div>
+      <div class="hotel-body">
+        <div class="perk">🛏️ Deluxe Quad Room (4인)</div>
+        <div class="perk">🍳 조식 포함</div>
+        <div class="perk">🍽️ 석식 포함</div>
+        <div class="perk">♨️ 객실 내 온천</div>
+        <div class="perk">💰 <strong>TWD 6,881</strong> <span style="color:var(--text-light);font-size:0.8rem;">(약 ₩286,000)</span></div>
+        <div class="perk" style="font-size:0.8rem;color:var(--text-light);">　　TWD 5,958 + 세금·봉사료 TWD 923</div>
+        <div class="perk">📋 Agoda: 1695839433</div>
+        <div class="perk">📞 +886 2 2661 7678</div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-header">
+        <h3>W Taipei</h3>
+        <p>W 타이베이 신이구 · 3/28~30 (2박)</p>
+      </div>
+      <div class="hotel-body">
+        <div class="perk">🛏️ Wonderful Room · 2 Double · 43sqm</div>
+        <div class="perk">💰 <strong>TWD 21,367</strong> <span style="color:var(--text-light);font-size:0.8rem;">(약 ₩890,000)</span></div>
+        <div class="perk" style="font-size:0.8rem;color:var(--text-light);">　　3/28 TWD 9,500 + 3/29 TWD 9,000 + 세금·서비스 TWD 2,867</div>
+        <div class="perk">🍳 조식 2인 무료 (AMEX FHR)</div>
+        <div class="perk">💰 USD 100 호텔 크레딧 (스파·레스토랑 ·바 ·룸서비스)</div>
+        <div class="perk">🕓 4PM �8�7'm;b�;,�;`k;%a;&���]���]��\��H�\�ȏ�'���;&";%oH�L�NM��0���X��N��Q�Q��]���]��\��H�\�Ȉ�[OH��۝\�^�N����[N���܎��\�K]^[Y�
+Nȏ�-�;!��;,�;`k;'n�'o;(!:�c;)�:�-:���]����]����]����]����]��\��H�[���YܚY��[OH�X\��[�]���ȏ��]��\��H�[���X�\����]��\��H�X�[��'��{�#�:�m;!.;($�]���]��\��H��[YH��"�:�o;'n;a,:�-��m;!.;($0��8��LL̋���:��;('�]���]��\��H�]Z[��(�:�.�M�MĽH
+��JH0��;'n;,�:��{ekH�:��{c�;'n:��;'�H;"&:�.O���%a:�:��;b�:�;b�:�/;b�
+�:��:�:�%:�%;&);'o
+�:�a;%�:�;%+
+	H;eh;'n
+O�]����]���]��\��H�[���X�\����]��\��H�X�[����;"�;,*�]���]��\��H��[YH��eg:�kz��:��{"�:�!:�:��]���]��\��H�]Z[��eg:�kHM�H:� :��LΌ�]����]����]����]�����X�[ۏ���KKHVHHKO���X�[ۈ�\��H�^K\�X�[ۈ�YH�^LH���]��\��H��۝Z[�\����]��\��H�^KX�[��\�^LKX�ȏ��]��\��H�^KY]H���&��{'o
+;"&;&�;'o
+O�]���]��\��H�^K[�[H��VHO�]���]��\��H�^K]]H��'��;`�;'m:�;'m:��;,*HH:��{ �;%o;"�;'�{'/:�g��]����]���]��\��H�[Y[[�H���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��L΍�]���]��\��H�X�]�]H��'n;,�:��{ekH;-�:�'�]���]��\��H�]Z[��ֈ�L�0��;&";%oz�;f.R�UH�;`�;&);'!;%b:��{ekH:��;,*HMN�H
+;f!;)�;"�:�!
+K�:�a;e�{"�:�!;%oH�"�:�!M{���]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��MN�O�]���]��\��H�X�]�]H��'�z�k{"�; �	�;"&;ef:�/�]���]��\��H�]Z[��`�;&);'!;%b:��{ekH;'�z�kH�;"&;ef:�/;"&:�.K�;'m;)�;.m:��
+X\�H�\�
+H:��ek{%�;!':�k:��H<'��{�#�;"�:�o:�m;!.;($�:��{c�;'n:��;'�H;"&:�.H;'��)�:��;!.;&�O�]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��M����]���]��\��H�X�]�]H����{ekH8���;f.;ae;'m:��O�]���]��\��H�]Z[����{ekHT�:�$:�;`�{"�
+�:��
+H8����Y�[�Z\ZH;,�;`k;'n
+;)${ �:�k0��;&";%oH͍���L�JO�]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��N���]���]��\��H�X�]�]H��'�&H:��{ �;%o;"�;'�O�]���]��\��H�]Z[���;((;b�;%�;!':��:��z��H:� ;(l{.g;fe;( H;%o;"�;'�K�;-�;,��:�f;%*;&�:�g;&�
+:��:�:�k;'m
+K:�.{b+;&)J:�k;(!:�$;'�
+K;,/{i�;&�; �
+c#;m%;%o
+O�]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH������]���]��\��H�X�]�]H��f.;ae:��z��	�;g-;"�O�]���]��\��H�]Z[��,���;'�z�l:�:�a;e�H;f�:�o;&*0����;&*;c�;g�;"m;"&;'�:��:�gO�]����]����]���]��\��H�\X������ۙϕT����ۙψ:��{ �;%o;"�;'�{'`;`�;'m:�;'m�� ;%o;"�;'�H;)$H;ef:�:�g:��:�:� ;'�{%a;%a;'m:��:��:��:��:�,;c�;ejz��:���;'m;)�;.m:��:�:� ;(lH;'n:� H{'�{%*H:v*��z�x+{ef;!.;&�O�]����]�����X�[ۏ���KKHVH�KO���X�[ۈ�\��H�^K\�X�[ۈ�YH�^L����]��\��H��۝Z[�\����]��\��H�^KX�[��\�^L�X�ȏ��]��\��H�^KY]H���&���'o
+:�{&�;'o
+O�]���]��\��H�^K[�[H��VH��]���]��\��H�^K]]H��'����#�;`�;'m:�;'m;em{"+:� :�$O�]����]���]��\��H�[Y[[�H���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH����]���]��\��H�X�]�]H��f.;ae;(l;"�O�]���]��\��H�]Z[���Y�[�Z\ZH:�a;c�;(l;"�H
+SQV��;f';`�N�;!,{'n�'n:�-:��
+K�:�o;&*0����;&*;-�:� :��;(';ea;&��]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��N���]���]��\��H�X�]�]H��'����#�:��:��z�%z�/;&�
+9�ayk��cf��jzfh�O�]���]��\��H�]Z[��!.:��:� :�%z�/:� H;%a;'m:��;%�:��;)$z�kH;%�{ �;,�;e��;-�;,��;)�;'({f%H:��:�,:�,;-�;&)H:��:�,:��:�,
+��"�:�!
+O�]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��L���]���]��\��H�X�]�]H��'�g�:�&;`�;'m;c�H
+:o#���:,d
+O�]���]��\��H�]Z[��!.:��;( H:��:�d:�{($H;!�:�lz�%;&):�:�o;&*0����;&*:��;(��%a;em;&��;-�;,��;"�;'m:��;($8���LH:��;,��]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��M��]���]��\��H�X�]�]H��'��{�#�;`�;'m:�;'mLH;(!:��z� �]���]��\��H�]Z[��!.:��;-":��;.-H:�c:�*H;(!:��z� �{.-{%�;!';`�;'m:�;'m;"�:�;(!;,�;(l:��O�]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��MN���]���]��\��H�X�]�]H��"�;'m;!�;edz�k�]���]��\��H�]Z[��`�;'m:�;'mLH:�:�#:�;)�;!/;a,:��H;!�;edH�;.m;c�;g-;"�O�]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��MΌ��]���]��\��H�X�]�]H��'��:�o;&);e�;%o;"�;'�H
+:id����i'9n �O�]���]��\��H�]Z[��`�;'m:�;'m;%�;!':� ;'�H;&):�:�';%o;"�;'�K�;-�;,��;f�;(�;&�
+;f�;-�
+K;%oz��:�m{'�J:��:�;&�;'(:�m{'�JK;gd:�n:��J;c�;co:�
+O�]����]����]���]��\��H�\X������ۙϕT����ۙψ:��:��z�%z�/;&�;'`;&);(!;%�:�*z�.;em;%o;)!;'m;)��"�z��:���;%a;'m:��;&�H;&):�%;&):� ;'m:��
+�[�[���]Y[��ZYJz� ;'�;%�;&�O�]����]�����X�[ۏ���KKHVH�H�T�VHKO���X�[ۈ�\��H�^K\�X�[ۈ�YH�^Lȏ��]��\��H��۝Z[�\����]��\��H�^KX�[��\�^L�X�ȏ��]��\��H�^KY]H���&���'o
+:�";&�;'o
+O�]���]��\��H�^K[�[H��VH��]���]��\��H�^K]]H��'㠈:��{%a; �{'oH;&�:�o;'m;&*;,�;%�;!';b�z��;eg;ef:���]����]���]��\��H��\�^KX����'�H:�.:��{%a:��; �{'o;'a;-�{ef;ejz��:��H;&�:�o;'m
+9���/��H;&*;,�:��;'a;'f�[[�ۈ�{%�;!';b�z��;eg; �{'o:�);'a:��:�;!.;&�O�]���]��\��H�[Y[[�H���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH����]���]��\��H�X�]�]H��f.;ae;(l;"�O�]���]��\��H�]Z[���Y�[�Z\ZH:��;)�:��H;(l;"�H
+SQV��;f';`�JO�]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��N���]���]��\��H�X�]�]H���Y�[�;,�;`k;%a;&���]���]��\��H�]Z[��)�;(%z�;f�;,�;`k;%a;&�ˈ;&�:�o;'m:�g;'m:��H;) :�a�]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��L��]���]��\��H�X�]�]H��'�H;`�;'m:�;'m8���;&�:�o;'m;'m:��O�]���]��\��H�]Z[��T�;"�:�%;%�;%�H8���:�;"�z�
+�K�{"�:�!
+H:�$:�;`�{"�
+�:��
+K�;%a;'m:��:��;ej:��:�o:�m;`�{"�;-�;,��]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��LN���]���]��\��H�X�]�]H��&�:�o;'m:��;,*H	�;($;"��]���]��\��H�]Z[��&�:�o;'m;&+:��;"�;b�:��%�;!';($;"��;-�;,��;&�:�o;'m;&�;(�:��;&�:�
+; �:��:��;"�;%a;'m;"�
+K:��:��;&�:�o;'m;c�{c��]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��LΌ�]���]��\��H�X�]�]H��'�"�;&�:�o;'m;c�{c�	�; �;,az�g�]���]��\��H�]Z[��&�:�o;'m;c�{c�
+9���/���$yn �H:� :�H:᤻'mH;&�{'�{eg;c�{c��:��:��;b�:�i:�;%�;,*:�g;'m:��H:� :�K�:�o;&*0����;&*;"�:�;eh:�l;&";&�O�]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��M���]���]��\��H�X�]�]H��&�:�o;'m;&*;,�:�l:�;`�:�*O�]���]��\��H�]Z[��&*;,�:�l:�;'f;&*;,�:��:�:�':��:��:�,;,�;e��;%a;'m:��;'m;(��%a;em;&�O�]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��MN��]���]��\��H�X�]�]H���j;�#��[[�ۈ�H;,�;`k;'n�]���]��\��H�]Z[���{&�;&*;,�
+9�#��"9�����JH;,�;`k;'n�[^H]XY���H
+;'n;"�
+K�:��;,*{"�:�!;&�;,�N�LΌLM��]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��MN���]���]��\��H�X�]�]H���'{"�;&*;,�	�;g-;"�O�]���]��\��H�]Z[���'{"�:�;&*;,�;%�;!':� ;(lH;&*;,�;&�H;)�:�,:�,H:�o;&*0����;&*:��;ej:��;c�;%b;eg;&*;,�;`�;'��]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��N��]���]��\��H�X�]�]H��'㠈; �{'o;!'{"�O�]���]��\��H�]Z[��!'{"'H;c�;ej;&";%oHH�[[�ۈ�{%�;!';(':��{ef:�; �{'o:�%:�":�o;)�:��:��;!.;&��]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH�����]���]��\��H�X�]�]H��&*;,�8���;g-;"�O�]���]��\��H�]Z[��( :�`H;&*;,�;&�H;f�;&�:�o;'m;'f:��;&�;eg:�);)�:�,:�,�;%a;'m:��;c�;g�;-�;.j�]����]����]���]��\��H�\X������ۙϕT����ۙψ;&�:�o;'m:�;`�;'m:�;'m:��:�d;'f;&�;(�:��;&*;,�:��;'a;'�z��:���;'�;%�;!�H;&*;,�
+�;c�{c�:�g; �{'o;'a;b�z��;ef:��:��:�;"&;'�;%�;&�H:��:��;b�:�i:�;%�;,*
+9c�:.�z�;%a;'m:��;'m:��;&�;(��%a;ejz��:����]����]�����X�[ۏ���KKHVHKO���X�[ۈ�\��H�^K\�X�[ۈ�YH�^M���]��\��H��۝Z[�\����]��\��H�^KX�[��\�^MX�ȏ��]��\��H�^KY]H���&��;'o
+;a�;&�;'o
+O�]���]��\��H�^K[�[H��VH�]���]��\��H�^K]]H��'�/:��z�/;&�0��:��;&);/�H:��:��:�o�]����]���]��\��H�[Y[[�H���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH����]���]��\��H�X�]�]H���[[�ۈ�H;(l;"�O�]���]��\��H�]Z[��(l;"�H;c�;ej;&";%oHH;&�:�o;'m;'f; �{/�;eg;%a;.j;)�:�,:�,�]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��N���]���]��\��H�X�]�]H��&�:�o;'m; �;,aH	�;,�;`k;%a;&���]���]��\��H�]Z[��%a;.j; �;,aH;f�LN�;,�;`k;%a;&�ˈ;`�{"���;"�:�g;`�;'m:�;'m:��z��
+�:��LK�{"�:�!
+O�]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��L���]���]��\��H�X�]�]H���Z\ZH;,�;`k;'n	�;($;"��]���]��\��H�]Z[���Z\ZH;,�;`k;'n
+;"�;'m:�k
+K�;%�:�;,�;`k;'nL�z��;a,:� :�K�:��;,�;"�{ ��]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��LΌ��]���]��\��H�X�]�]H��'�/;`�;'m:�;'m:��z�/;&�
+9c�9c%�b�y�jyg$�O�]���]��\��H�]Z[��%a;"�;%a;-g:� :��:�H;c$:��;/e;%c:�o;c�z��:��H;'n:�,�T�:�.;f�:��z�/;&�;%�{%�;!':�%:�g;%�:���:�o;&*0����;&*;-g:��:�,:� O�]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��MN���]���]��\��H�X�]�]H��'�H:��;&);/�H:��:��:�o
+:,���n��:.�O�]���]��\��H�]Z[����z�/;&�;%�{%�;!':�%:�g;`�{"�HH�:��:�!:��{)$H;/ ;'m:�%;.m;`�:��;,*:�+H:��;'a:�g�;`k:�;"�;`�;.�:�b;-�;,�
+:�%:��H;b+:�HJO�]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��M����]���]��\��H�X�]�]H��'�mH:��;&);/�H;,*:�+H:��;'a�]���]��\��H�]Z[��,*:�+{%�;!';`�;'m;&a;,*:�����:�,;,*:�+H; �;,az�g:�m��,�]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��N��]���]��\��H�X�]�]H���Z\ZH:��z���]���]��\��H�]Z[��f.;ae;%�;!';g-;"�K�;"�;'m:�k;"�;b�:��:�$; �O�]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��NN��]���]��\��H�X�]�]H��'� �;"�;'m:�k;( :�`H;"�{ �	�;%o:��O�]���]��\��H�]Z[��-�;,��U�[�;"�z��z� :�$:�:�#:�;)�;!/;a,:�";"�;a�:�K�;'m;f�;`�;'m:�;'mLH;%o:��H
+�:�);&*; �;'n:�l:�; �;,aO�]����]����]���]��\��H�\X������ۙϕT����ۙψ:��;&);/�H:��:��:�o:�;&�;&�;'o;g-:�-�;a�;&�;'o;'`;&�;& {ef;)�:��;)!;'m:�.;"&;'�;'/:��;&);(!;%�:�*z�.;ef;!.;&��;`k:�;"�;`�;.�:�b
+:�%:��H;b+:�J{'`;)!;'m:�e:�.;)�:��;%a;'m:��;'m:��;&�;(��%a;ejz��:��O�]����]�����X�[ۏ���KKHVHHKO���X�[ۈ�\��H�^K\�X�[ۈ�YH�^MH���]��\��H��۝Z[�\����]��\��H�^KX�[��\�^MKX�ȏ��]��\��H�^KY]H���&��{'o
+;'o;&�;'o
+O�]���]��\��H�^K[�[H��VHO�]���]��\��H�^K]]H��'�!H:�;'m;b+;&*;,�0��:��;"&;'m;!'{%�O�]����]���]��\��H�[Y[[�H���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH����]���]��\��H�X�]�]H���Z\ZH;(l;"�O�]���]��\��H�]Z[���a;c�;(l;"�H
+SQV��;f';`�N�;!,{'n�'n:�-:��
+O�]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��N���]���]��\��H�X�]�]H���j;�#�:�;'m;b+;&*;,�
+9c%���y�����JO�]���]��\��H�]Z[��T�;"�:�;'m;b+;%�K�:� ;(lH;&*;,�;,�;e�H;-�;,��:�;'m;b+:��{&�:�n;,�;)�;%�H
+�:�;'m;b+;&*;,�:�%z�/:� �]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��LN���]���]��\��H�X�]�]H���;'m;b+;($;"��]���]��\��H�]Z[��-�;,��:�;'m;b+;"�;'�J9c%���yn �h-
+H;(�:��;"�z��HH;"&;(':��:�d;&�;'(z�m:��H:��; �H;'c;"�O�]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��LΌ�]���]��\��H�X�]�]H���;'m;b+8���:��;"&;'m;'m:��O�]���]��\��H�]Z[��T�:��;"&;'m;"�;'m;%�z�c;)�;%oH:���]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��M��]���]��\��H�X�]�]H��'�"�:��;"&;'m;&+:��;"�;b�:��
+9��y�-:  z(e�O�]���]��\��H�]Z[��� :�d:�%z�/:� :�c;)�;em:��; �;,aK:��;"&;'m:�.z�l:��;,�:��:�n
+;b�;%�:��
+K;%a:��;&�
+;%a:��:�k;'m
+H:��O�]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��M����]���]��\��H�X�]�]H��'�!H:��;"&;'m;!'{%�H:�$; �O�]���]��\��H�]Z[��� :��:��H;)$H;ef:�;'n:��;"&;'m;!';%�K�:�o;&*0����;&*:��;ej:��;em;)�:�;!'{%�H:�$; �O�]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��MΌ��]���]��\��H�X�]�]H��`�;'m:�;'m:��z���]���]��\��H�]Z[��T�:�g:��z��
+�:��
+O�]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��N���]���]��\��H�X�]�]H��'��;"�:�;%o;"�;'�H
+9h�����i'9n �O�]���]��\��H�]Z[��`�;'m:�;'m;-g:� ;%o;"�;'�HH;-�;,��:��;)�;c#;'m
+;e!:�o;'m:��;.f;`�
+K;&�;'(:��J;c#;c#;%o
+K:��z��:�f{"&�]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH������]���]��\��H�X�]�]H��f.;ae:��z��	�:��;)�:��H:�)�]���]��\��H�]Z[����;)�:��H:�);f.;ae;`k:�":�)�T�L
+H;fg;&�HH�]�[�����H:�%:�$:�;"�;c#�]����]����]���]��\��H�\X������ۙϕT����ۙψ:�;'m;b+:��{&�:�n;,�;)�;%�{'`:�-:��;'m:�l;%a;'m:��:��;%b;(!;ef:��:��;"&;'�;"�z��:���:��;"&;'m;%�;!':�;e/;!e:��;)�;&`;e!
+�\�\�X[����\��z�c;)�;c�:�:�o;`�;"&;'�;%�;&�O�]����]�����X�[ۏ���KKHVH�KO���X�[ۈ�\��H�^K\�X�[ۈ�YH�^M����]��\��H��۝Z[�\����]��\��H�^KX�[��\�^M�X�ȏ��]��\��H�^KY]H���&��;'o
+;&�;&�;'o
+O�]���]��\��H�^K[�[H��VH��]���]��\��H�^K]]H��'���:�m;!.;($;"&:�.H0��:��:�kO�]����]���]��\��H�[\�X������;�#�:��:�k{c�;-�:�';"�:�!;'mL���{'/:�g:��:��z�&;%�;"�z��:��
+:�,;(mL��MJK�:��{ek{%�;%�;'(:�kz��:��;,*{em;(�;!.;&���]���]��\��H�[Y[[�H���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��Ό��]���]��\��H�X�]�]H���Z\ZH;(l;"�O�]���]��\��H�]Z[����;)�:��H;(l;"�K�;%�;'(:�kz��;)�:��;(�;!.;&��]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH�����]���]��\��H�X�]�]H��,�;`k;%a;&��	�;)�;(%z��]���]��\��H�]Z[���Z\ZH;,�;`k;%a;&��
+:�";'m;b�;,�;`k;%a;&��:��:� HL���H:�a;e�z�,
+O�]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��N��]���]��\��H�X�]�]H��'��;f.;ae8���:��{ekH;'m:��O�]���]��\��H�]Z[��`�;'m:�;'m8���;`�;&);'!;%b:��{ekN�:��{ekHT��:��:�$:�;`�{"���:���]����]���]��\��H�[Y[[�KZ][H���]��\��H�[YH��N��]���]��\��H�X�]�]H��'��{�#�:��{ekH:��;,*H	�:�m;!.;($;"&:�.O�]���]��\��H�]Z[��"�:�o:�m;!.;($;"&:�.H
+;'n:��;'�JH
+�;,�;`k;'n�;-�:�k{'�H:�:�m;!.;($:�d:��:��:�,�]����]���]��\��H�[Y[[�KZ][HY�Y����]��\��H�[YH��L���O�]���]��\��H�X�]�]H���";�#�ֈ�L�;-�:�'�]���]��\��H�]Z[��`�;'m:�;'mH8���;'n;,�Pӈ:��;,*H�M����;%b:�eH:� :��H<'�b��]����]����]����]�����X�[ۏ���KKH�Q�UKO���X�[ۈ�\��H��Y�]\�X�[ۈ�YH��Y�]���]��\��H��۝Z[�\����]��\��H��Y�]X�[��\����]��[OH��۝\�^�N���[Nٛ۝]�ZY��L�X\��[�X���N�ȏ�'��Q�U	��T�T��USӔ��]���]��[OH��۝\�^�N�K�\�[N��X�]N��ȏ�(!;,�;&";%oH;f!;fjH	�:�a;&�H;-'{(%z��]����]����X�H�\��H��Y�]]X�H���XY������[OH��Y�	H��ekz�O���� �{!.����[OH�^X[Yێ��Y���Y���H���";%hO��������XY����O��KKH;ekz��HKO����\��H��]Y�ܞK\��ȏ����[�H�ȏ��";�#�;ekz��O�����������]��\��H�][K[�[YH��%a;"�;%a:�֍�L��֍�L��]���]��\��H��X�Y]Z[��'n;,�8��;`�;'m:�;'m;&ez��H0��;'n�]��������]��&";%oz�;f.���ۙϑR�UO���ۙϏ�]���]��\��H��X�Y]Z[���':��;'o���K�L���H0��:��;'o:�;)�;ekz��z���]�������\��H��X�H���M��L:��;'o�����[��[OH��۝\�^�N����[Nȏ��8��L͎K���[�����������KKH;"&{!�KO����\��H��]Y�ܞK\��ȏ����[�H�ȏ�'��;"&{!������������]��\��H�][K[�[YH���Y�[�Z\ZO�]���]��\��H��X�Y]Z[���̍_���0����RH0��H�[���\��X��\�[O�]��������]��&";%oH���ۙύ����L�O���ۙψ0���X��N��R���]���]��\��H��X�Y]Z[��SQV��0����L��RH�;!.:�"��̍��]���]��\��H��X�Y]Z[��f';`�N�;(l;"�L�'n;"�;c#;`k:�":�)�T�ML{,�;`k;%a;&���]�������\��H��X�H���M�̍�����[��[OH��۝\�^�N����[Nȏ�%oH8��M̌��[��������������]��\��H�][K[�[YH���[[�ۈ�H9�#��"9�����O�]���]��\��H��X�Y]Z[���̍ߌ�0��z�RH0��[^H]XY
+;'n
+O�]��������]��Y��H���ۙόM�MN�M�����ۙϏ�]���]��\��H��X�Y]Z[��(l;"�J�!'{"�H;c�;ej0��:�-:���KQ�H0��;.�;e/	�,*0��:�';"�:�;&*;,��]���]��\��H��X�Y]Z[��� ;dg��Y[ۙ�H[�ۈ0��;!,{'n:�H0����LH;'�:��z��;('
+ԕ�;ff; �
+O�]�������\��H��X�H����O����[��[OH��۝\�^�N����[Nȏ�%oH8��L����[��������������]��\��H�][K[�[YH���Z\ZO�]���]��\��H��X�Y]Z[���̎��0����%H0���ۙ\��[���H��X�H��[O�]��������]��&";%oH���ۙώL�NM�����ۙψ0���X��N��Q�Q��]���]��\��H��X�Y]Z[��SQV��0���̎�KL
+��̎H�K�]���]��\��H��X�Y]Z[��f';`�N�;(l;"'L�'n;f.;ae;`k:�":�)�T�L{,�;`k;%a;&���]�������\��H��X�H����K͍�����[��[OH��۝\�^�N����[Nȏ�%oH8��NL��[����������KKH:�m;!.;($KO����\��H��]Y�ܞK\��ȏ����[�H�ȏ�'��{�#�:�m;!.;($�����������]��\��H�][K[�[YH��"�:�o;'n;a,:�-��m;!.;($�]���]��\��H��X�Y]Z[��(�:�.�M�MĽH0������ˌO�]��������]��\��H��X�Y]Z[��%a:�:��:�;c�;%�;b�:�;b�:�/;b�0��	NK��O�]���]��\��H��X�Y]Z[����:�;'#;%fz�h:�a:�%:�%;&);'o0��	�K���]���]��\��H��X�Y]Z[���a;%�:�;%+;%�;"�L;'o0��	�K��]���]��\��H��X�Y]Z[��'n;,�:��ekH�:��{c�;'m:��;'�H;"&:�.H0��\H^H:��;('�]�������\��H��X�H����[��[OH�^YX�ܘ][ێ�[�K]��Y����܎��\�K]^[Y�
+Nٛ۝]�ZY��ٛ۝\�^�N����[Nȏ���L����O��[������8��LL̋��������[��[OH��۝\�^�N����[N���܎��\�KYܙY[�Nٛ۝]�ZY���ȏ�	H;eh;'nO��[�����������KKHSQV��;f';`�HKO����\��H��]Y�ܞK\��ȏ����[�H�ȏ�'�HSQV��;f';`�H
+; �;&�H:� :�H;`k:�":�)�O�����������]��\��H�][K[�[YH���Y�[�;"�;c#;`k:�":�)��]���]��\��H��X�Y]Z[��b.;"&:�,:�!;)$H;f.;ae;"�;!); �;&�O�]�������]��\��H��X�Y]Z[��f.;ae;"�;c#:�#�;'o:��;"�;!);'m;&�H:� :�O�]������\��H��X�H��[OH���܎��\�KYܙY[�Nȏ�T�ML������������]��\��H�][K[�[YH���Z\ZH;f.;ae;`k:�":�)��]���]��\��H��X�Y]Z[��]�^H�H0��:�";"�;a�:�H0��:�%0��:��;!':�a;"��]�������]��\��H��X�Y]Z[���Z^�\�;c�;ej
+;%�{f�;(';&n
+H0��:��:�;&);b�:��:��;'m;eh;'n:��:���]������\��H��X�H��[OH���܎��\�KYܙY[�Nȏ�T�L����������O���X�O���]��\��H��Y�]]�[���]���]��\��H��[[X�[��fe{'n:�':��;(';-'{%hO�]���]��[OH��۝\�^�N����[N���܎��\�K]^[Y�
+N�X\��[�]��ȏ�ekz��H
+�;f.;ae����
+�:�m;!.;($�]����]���]��[OH�^X[Yێ��Y�ȏ��]��\��H��[X[[�[���%oH8��L��N
+�M��L:��;'o�]���]��[OH��۝\�^�N����[N���܎��\�K]^[Y�
+N�X\��[�]��ȏ���L͎K�
+�8��M̌
+�8��L��
+�8��NL
+�8��LL̋����]����]����]����]��\��H��Y�][��H���
+�;f.;ae;&�:�"
+�
+{'`;,�;`k;'n�,�;`k;%a;&��;"�;ff;'*:�g;.m:��;,�z�k:�*z��:���;'!;&�;fe;ff; �;'`�H8�b8��MK�H:�,;) ;-�;(%{.f;'�z��:�������
+��[[�ۈ�J;&�:�o;'m
+H��K�ͻ'`��LH;'�:��z��;('
+ԕ�;ff; �;,�z�l
+K�:�:�Y��H:��;(%H;&";%oK�����
+�SQV��;f';`�N�:�&:��;"�;.m:��;(�:��;'n
+;'m:��;f.
+H;"�:�/;.m:��;)�;,.;ea;&��;%a:��H;(l;"�{'`;f!;'�H;-�:� :��;(';'�z��:�������
+�;f!;)��]H^��\�\�H^:��{'m:��:��:��:��:�(;"&;'�;"�z��:���;,�;`k;'n;"�;e!:�h;b�;%�;!';fe{'n;ef;!.;&����]����]�����X�[ۏ���KKH�P��T�KO���X�[ۈ�\��H��X��\�\�X�[ۈ�YH��X��\����]��\��H��۝Z[�\����]��\��H��X��\�X�[��\����]��[OH��۝\�^�N���[Nٛ۝]�ZY��L�X\��[�X���N�ȏ�'����P��T��]���]��[OH��۝\�^�N�K�\�[N��X�]N��ȏ�)$:�a:�/	�:��.f;)�:��;%a;%o;eh:����]����]����]��\��H��X��\�YܚY���]��\��H��X��\�X�\��[��ܝ���ϼ'��:�d;a�H;) :�a�ς�[��H�\��H�ۙH��%a;"�;%a:�;ekz��z��;&";%oH
+֍�L��֍�L�O�O��O�'m;)�;.m:��
+X\�H�\�
+H:��{ek{%�;!';'�H:�k:���O��O�`�;&);'!;%b:��{ekH8���;f.;ae;'m:��{"&:��:��;(%H
+T���;`�{"�
+O�O��O�&�:�o;'m;'m:��N�;`�{"�;&";%oH;-�;,�
+:� ;(lH;'n{)�
+O�O��O���:�k{'o:��{ekH;'m:��N�T���;`�{"�:��;(%O�O���[���]���]��\��H��X��\�X�\�����[�ȏ��ϼ'��;&";%oH;fe{'n�ς�[��H�\��H�ۙH���Y�[�Z\ZH;&";%oH;fe{'n
+͍���L�JO�O��H�\��H�ۙH���[[�ۈ�HY��H;&";%oH
+�M�MN�M��O�O��H�\��H�ۙH���Z\ZH;&";%oH;fe{'n
+�L�NM��O�O��H�\��H�ۙH����:�k{c�;"�:�!:��:��H;fe{'n
+L��Mx���L���JO�O��O��&;`�;'m;c�H;&";%oH
+; �;(!;&�;'m;c!H:��z�gH;-�;,�
+O�O��O�`�;'m:�;'mLH;(!:��z� ;b�;/$�; �;(!:�k:���O��O���:��z�%z�/;&�;'�{'�z��; �;(!:�k:���O���[���]���]��\��H��X��\�X�\�X��[�ȏ��ϼ'���;)�;"�:�,�ς�[��O�%�:��;'�H
+;'(;f�:�,:�!��';&�;'m; �H;fe{'n
+O�O��O�ekz��z��;&";%o{fe{'n;!'�
+;e!:�;b�܈;.�{,�
+O�O��O�f.;ae;&";%o{fe{'n;!'��m�O��O�� :�{&�:��{&-�
+�;&�; �
+�&�:���L�p��:�a:� :�JO�O��O�"&;& z��K�&*;,�:��H
+;&�:�o;'m;&*;,�:�;'m;b+;&*;,�;&�JO�O��O�c�;eg;&�:��{fe
+;%o;"�;'�K;&�:�o;'m; �;,az�g:��JO�O��O��o;&*0����;&*:�!;"�H	�:�/:��O�O��O��a:��;%oH
+:��;&);/�H:��:��:�o:� :�a
+O�O��O�-�{(!:�,	�:��;(l:�,;a,:��O��O�� :��:��:��
+�	
+H;ff;(!܈;f!;)�UH;'n;-��O���[���]���]��\��H��X��\�X�\�]\����ϼ'��:��.f;)�:��:���O�ς�[��H�\��H�ۙH��"�:�o;'n;a,:�-��m;!.;($;(�:�.
+��H;&a:��
+HH:��{ekH;'n:��;'�H;"&:�.O�O��O���{ek{%�;!'T�SH:�$:�;c�;/$�&`;'m;c#;'m:� ;%��O��O�%o;"�;'�{'`;f!:�";ea;"&H�	;-�z��;g�;ff;(��O��O�SQV��;(l;"�N�;!,{'n�'n:��:�-:��;%a:��H;-�:� :��;('�O��O��Y�[�;"�;c#;`k:�":�)�T�ML:�+H; �;&�HO�O��O��Z\ZH;f.;ae;`k:�":�)�T�L:�+H; �;&�HO�O��O���;&);/�H:��:��:�oH;&�;&�;'o;g-:�-
+;a�;&�;'o��O�O��O��̍�:��{%a; �{'oH;/ ;'m;`k�!(:�/;) :�a�O��O�&�:�o;'m:��:��;b�:�i:�;%�;,*H:�o;&*0����;&*;ea;"&;,�;e��O��O���:�k{'o;%a;.j;'o;,#H;-�:�'
+L���H:�a;e�z�,JO�O���[���]����]����]�����X�[ۏ���KKH���KO���X�[ۈ�\��H�^K\�X�[ۈ�YH�������]��\��H��۝Z[�\����]��\��H��X�[ۋ]]H��]��\��H�X�ۈ��'�g�]��;%o;"�;'�H;ea;"&:�.z�l:��]���]��\��H����YܚY���]��\��H����Z][H��]��\��H����Y[[ښH��'�g��]��]��\��H����Z[��ȏ���&;`�;'m;c�H;!�:�lz�%;&)�����:�d;'f;(%{"&�:�o;&*0����;&*;'n:�,{'!���]���]���]��\��H����Z][H��]��\��H����Y[[ښH��'����]��]��\��H����Z[��ȏ����z��:�f{"&�����;/i;ef:��;"�;&�;em;&��:�:��;%o;"�;'�O���]���]���]��\��H����Z][H��]��\��H����Y[[ښH��'�e��]��]��\��H����Z[��ȏ���f;%*;&�:�g;&�
+9b�z"��g$�O�����:�:�k;'m
+:��;b�:��
+K�:��{ �:�z�/���]���]���]��\��H����Z][H��]��\��H����Y[[ښH��'����]��]��\��H����Z[��ȏ��f�;(�;&�
+: �y�$�i!JO���f�;-�:��H
+;c%:�!;f%H;c#;'m
+K�:�o;&);e��"�:����]���]���]��\��H����Z][H��]��\��H����Y[[ښH��'�e��]��]��\��H����Z[��ȏ����;)�;c#;'m
+9i)�f繣��O����l:� ;eg;e!:�o;'m:��;.f;`��;%a;'m:��;-g;%hO���]���]���]��\��H����Z][H��]��\��H����Y[[ښH��'�f��]��]��\��H����Z[��ȏ��,�:��:�n
+:d-:&��O���,*;%�;(l:�:��:��:��;"&;'m:�z�/���]���]���]��\��H����Z][H��]��\��H����Y[[ښH��'���]��]��\��H����Z[��ȏ��c#;c#;%o;&�;'(���c#;c#;%o:� ;`k�:�:��;%o;"�;'�O���]���]���]��\��H����Z][H��]��\��H����Y[[ښH��'��O�]��]��\��H����Z[��ȏ���.{b+;&)H
+:&�y.�9�c�O����m;(!:�$;'��:��{ �;%o;"�;'�H:�z�/���]���]����]����]�����X�[ۏ���KKHSQT��S��HKO���X�[ۈ�\��H�ݙ\��Y]�\�X�[ۈ���]��\��H��۝Z[�\����]��\��H��X�[ۋ]]H��]��\��H�X�ۈ��'���]��:�a; �H;%�:�o{,�	�:�,;`��]���]��\��H�[���YܚY���]��\��H�[���X�\���]��\��H�X�[���";�#�;%a;"�;%a:�;ekz��O�]��]��\��H��[YH��MNN�]���]���]��\��H�[���X�\���]��\��H�X�[��'��SQV���]��]��\��H��[YH��M��L�͏�]���]���]��\��H�[���X�\���]��\��H�X�[���j;�#��[[�ۈ�O�]��]��\��H��[YH��������H͍��]��]��\��H�]Z[���[[�ۜ�P�[[˘��O�]���]���]��\��H�[���X�\���]��\��H�X�[��'�({�#�:�;%*�]��]��\��H��[YH���L�p��
+:� :�;&�:��{&-�
+�;&�; �
+O�]���]���]��\��H�[���X�\���]��\��H�X�[��'�;ff;'*�]��]��\��H��[YH���
+�	
+H; �;&�O�]��]��\��H�]Z[��%o;"�;'�{'`;f!:�";ea;"&H:��{ekH;ff;(!܈;f!;)�UO�]���]���]��\��H�[���X�\���]��\��H�X�[��'��H;'(;"��]��]��\��H��[YH��`�;&);'!;%b:��{ek{%�;!'T�SK�c�;/$�&`;'m;c#;'m�]��]��\��H�]Z[��eg:�kH�SH:�g:�#z��:� :�O�]���]����]����]�����X�[ۏ������\��\��H����\�����Z]�[��[Z[H�\���0��;'m:��;f.0��:�.:��{%a0��:�o;&*0��:��;&*����[OH�X\��[�]����X�]N���ȏ�)�:�l;&�;%�;e�H:�&;!.;&�H<'��|'�����ٛ��\����؛�
